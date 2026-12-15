@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Matcha Streets Brand Deck Rebuild",
+  "entry": "Matcha Street Loyalty.dc.html",
+  "pages": [
+    {
+      "path": "Matcha Street Loyalty Demo.html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Matcha Street Loyalty.dc.html",
+      "title": "Matcha Street Loyalty",
+      "kind": "page"
+    },
+    {
+      "path": "Matcha Street v2.dc.html",
+      "title": "Matcha Street v2",
+      "kind": "page"
+    },
+    {
+      "path": "Motion Studios Proposal.dc.html",
+      "title": "Motion Studios Proposal",
+      "kind": "page"
+    },
+    {
+      "path": "Sunrise Sports City Proposal.dc.html",
+      "title": "Sunrise Sports City Proposal",
+      "kind": "page"
+    },
+    {
+      "path": "Magic Padel Proposal.dc.html",
+      "title": "Magic Padel Proposal",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/matcha-street.html",
+      "title": "Matcha Street — Shop, Café & Member Rewards | Abuja",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend e687d566509f)",
+  "createdAt": "2026-12-12T20:13:04.759Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/a6e214a5-0feb-46a2-a0d2-ee6e77cb82f3",
+    "projectId": "a6e214a5-0feb-46a2-a0d2-ee6e77cb82f3",
+    "exportedAt": "2026-12-12T20:13:04.759Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 7,
+      "ok": 2,
+      "partial": 5,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "needs_capability",
+        "path": "Magic Padel Proposal.dc.html",
+        "text": "has speaker notes (14 slides): kept, but not shown while presenting in Claude",
+        "capability": "presenter_view"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Matcha Street v2.dc.html",
+        "text": "https://matcha-woad.vercel.app/_next/image?url=%2Fimages%2Ffavicon.png&amp;w=256&amp;q=75\nhttps://matcha-woad.vercel.app/_next/image?url=%2Fimages%2Fhero.jpg&amp;w=1920&amp;q=75\nhttps://matcha-woad.vercel.app/_next/image?url=%2Fimages%2Ffooter-logo.png&amp;w=828&amp;q=75\nhttps://wa.me/"
+      },
+      {
+        "kind": "needs_capability",
+        "path": "Motion Studios Proposal.dc.html",
+        "text": "has speaker notes (14 slides): kept, but not shown while presenting in Claude",
+        "capability": "presenter_view"
+      },
+      {
+        "kind": "needs_capability",
+        "path": "Sunrise Sports City Proposal.dc.html",
+        "text": "has speaker notes (14 slides): kept, but not shown while presenting in Claude",
+        "capability": "presenter_view"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "uploads/matcha-street.html",
+        "text": "https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`"
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

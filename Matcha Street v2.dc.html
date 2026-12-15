@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preload" as="image" href="assets/photos/hero-club-tee.webp" fetchpriority="high" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+  *{ margin: 0; padding: 0; box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6, strong, b, button { font-weight: 300; }
+  body { font-weight: 300; background: #F5F5F7; color: #0A0A0A; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: #0A0A0A; text-decoration: none; }
+  a:hover { color: #0A0A0A; }
+  input, select, textarea { font-family: inherit; font-size: 1rem; }
+  :focus-visible { outline: 3px solid #0A0A0A; outline-offset: 2px; border-radius: 4px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</helmet>
+
+<div style="background: #F5F5F7; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.72); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid rgba(245,245,247,0.14); color: #F5F5F7">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 16px; min-height: 66px; flex-wrap: wrap">
+    <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.2rem; color: #0A0A0A; background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 9px; flex: none" aria-label="Matcha Street home">
+      <img src="assets/logo-cream.svg" alt="Matcha Street London" style="height: 38px; width: auto; display: block" />
+    </button>
+    <nav style="flex: 1; display: flex; justify-content: center">
+      <ul style="display: flex; gap: 17px; list-style: none; align-items: center; justify-content: center">
+        <li style="position: relative">
+          <button onClick="{{ toggleMenu }}" style="{{ menuStyle }}">Menu ▾</button>
+          <div style="{{ menuPanelStyle }}">
+            <button onClick="{{ goWuse }}" style="display: block; width: 100%; text-align: left; background: none; border: none; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.85rem; font-weight: 300; color: #0A0A0A; padding: 9px 14px; white-space: nowrap">Bricks Point · Wuse</button>
+            <button onClick="{{ goMaitama }}" style="display: block; width: 100%; text-align: left; background: none; border: none; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.85rem; font-weight: 300; color: #0A0A0A; padding: 9px 14px; white-space: nowrap; border-top: 1px solid rgba(10,10,10,0.14)">Soho Boulevard · Maitama</button>
+          </div>
+        </li>
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+          <li><button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px; flex: none">
+      <button onClick="{{ goClub }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.7rem; letter-spacing: 0.034em; text-transform: uppercase; font-weight: 300; background: none; border: 1.5px solid rgba(245,245,247,0.6); color: #F5F5F7; border-radius: 99px; padding: 8px 14px; cursor: pointer">{{ clubChip }}</button>
+      <button onClick="{{ openCart }}" aria-label="Open cart" style="display: flex; align-items: center; gap: 8px; background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 9px 15px; font-weight: 300; font-size: 0.8rem; letter-spacing: 0.029em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; cursor: pointer">
+        Cart <span style="background: #0A0A0A; color: #F5F5F7; border-radius: 99px; min-width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; padding: 0 6px">{{ cartCount }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ onHome }}" hint-placeholder-val="{{ true }}">
+<main>
+  <section style="position: relative; background: #0A0A0A; color: #F5F5F7; overflow: hidden; min-height: min(92vh, 860px); display: flex; align-items: flex-start; justify-content: center; text-align: center">
+    <div role="img" aria-label="Matcha Street Club tee at an outdoor event" style="position: absolute; inset: 0; background-image: url('assets/photos/hero-club-tee.webp'); background-size: cover; background-position: center 60%"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.2) 45%, rgba(10,10,10,0) 70%)"></div>
+    <div style="position: relative; padding: 84px 24px 0; max-width: 880px">
+      <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,245,247,0.8); margin-bottom: 14px">Collection 01 · Now pouring</p>
+      <h1 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.6rem, 6.4vw, 5rem)">The New Classics.</h1>
+      <p style="font-size: clamp(1.1rem, 2vw, 1.4rem); color: rgba(245,245,247,0.86); margin-top: 14px">New matchas, sandos, toasties and pizza. All streets lead to Matcha Street.</p>
+      <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 26px"><button onClick="{{ goMaitama }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">See the collection</button><button onClick="{{ goWuse }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; font-weight: 400; color: #F5F5F7">Order now ›</button></div>
+    </div>
+  </section>
+  <section style="background: #0A0A0A; color: #F5F5F7; padding: 110px 24px 120px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,245,247,0.7); text-align: center">Collection 01</p>
+      <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(3rem, 11vw, 9rem); text-align: center; margin-top: 14px">The New Classics.</h2>
+      <p style="font-size: clamp(1.1rem, 2vw, 1.35rem); color: rgba(245,245,247,0.78); text-align: center; max-width: 640px; margin: 18px auto 0">Familiar favourites, rebuilt the Matcha Street way. Ceremonial matcha, proper sandos, golden toasties and pizza by the slice.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px; margin-top: 64px">
+        <div>
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 14px">Matchas</h3>
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Caramel Matcha</span><span style="color: rgba(245,245,247,0.72); flex: none">₦9,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Strawberry Matcha</span><span style="color: rgba(245,245,247,0.72); flex: none">₦9,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>White Chocolate Matcha</span><span style="color: rgba(245,245,247,0.72); flex: none">₦9,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Vanilla Matcha</span><span style="color: rgba(245,245,247,0.72); flex: none">₦9,000</span></div>
+        </div>
+        <div>
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 14px">Sandos</h3>
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>The Soho Club</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>The Londoner</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Chicken Pesto</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>The Green One</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Tuna Melt</span><span style="color: rgba(245,245,247,0.72); flex: none">₦5,500</span></div>
+        </div>
+        <div>
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 14px">Toasties</h3>
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Truffle Mushroom Melt</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Three Cheese</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Turkey &amp; Cheese</span><span style="color: rgba(245,245,247,0.72); flex: none">₦6,500</span></div>
+        </div>
+        <div>
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 14px">Pizza</h3>
+          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Margherita</span><span style="color: rgba(245,245,247,0.72); flex: none">₦13,000</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Pepperoni</span><span style="color: rgba(245,245,247,0.72); flex: none">₦15,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Napoletana</span><span style="color: rgba(245,245,247,0.72); flex: none">₦14,500</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(245,245,247,0.14)"><span>Capricciosa</span><span style="color: rgba(245,245,247,0.72); flex: none">₦16,000</span></div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 56px">
+        <button onClick="{{ goMaitama }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem">See the full menu</button>
+        <button onClick="{{ goWuse }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; color: #F5F5F7">Order ahead ›</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section style="padding: 12px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 12px">
+      <article style="grid-column: 1 / -1; background: rgba(10,10,10,0.05); color: #0A0A0A; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+        <div style="padding: 48px 28px 28px">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em">What’s new. What’s on.</h3>
+          <p style="font-size: 1.1rem; color: rgba(10,10,10,0.72); margin-top: 8px">New pours, launches and pop ups. Cried here first.</p>
+          <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 20px"><button onClick="{{ goEvents }}" style="background: #0A0A0A; color: #F5F5F7; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">See events</button></div>
+        </div>
+        <image-slot id="ms-home-events" shape="rect" src="assets/photos/towncrier-iced-matcha-sky.webp" placeholder="Two iced matchas raised against a blue sky" style="width: 100%; aspect-ratio: 21/9; margin-top: auto"></image-slot>
+      </article>
+      <article style="background: #0A0A0A; color: #F5F5F7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+        <div style="padding: 48px 28px 28px">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em">Order ahead.</h3>
+          <p style="font-size: 1.1rem; color: rgba(245,245,247,0.78); margin-top: 8px">Build it online. Collect in Wuse or Maitama.</p>
+          <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 20px"><button onClick="{{ goWuse }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">Order</button><button onClick="{{ goWuse }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; font-weight: 400; color: #F5F5F7">See the menu ›</button></div>
+        </div>
+        <image-slot id="ms-home-order" shape="rect" src="assets/photos/order-matcha-pour.webp" placeholder="Iced matcha being poured" style="width: 100%; aspect-ratio: 16/10; margin-top: auto"></image-slot>
+      </article>
+      <article style="background: #0A0A0A; color: #F5F5F7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+        <div style="padding: 48px 28px 28px">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em">Matcha, at home.</h3>
+          <p style="font-size: 1.1rem; color: rgba(245,245,247,0.78); margin-top: 8px">Ceremonial grade. Whisked by you.</p>
+          <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 20px"><button onClick="{{ goPowder }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">Shop powder</button></div>
+        </div>
+        <image-slot id="ms-home-shop" shape="rect" src="assets/photos/shop-ceremonial-matcha.webp" placeholder="Ceremonial grade matcha pouches" style="width: 100%; aspect-ratio: 16/10; margin-top: auto"></image-slot>
+      </article>
+      <article style="background: #0A0A0A; color: #F5F5F7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+        <div style="padding: 48px 28px 28px">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em">Stock Matcha Street.</h3>
+          <p style="font-size: 1.1rem; color: rgba(245,245,247,0.78); margin-top: 8px">Shots and powder for shelves and fridges.</p>
+          <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 20px"><button onClick="{{ goWholesale }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">Partner with us</button></div>
+        </div>
+        <image-slot id="ms-home-wholesale" shape="rect" src="assets/photos/wholesale-shots-trio.webp" placeholder="Turmeric, matcha and ginger shots" style="width: 100%; aspect-ratio: 16/10; margin-top: auto"></image-slot>
+      </article>
+      <article style="background: #0A0A0A; color: #F5F5F7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+        <div style="padding: 48px 28px 28px">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em">Let’s collaborate.</h3>
+          <p style="font-size: 1.1rem; color: rgba(245,245,247,0.78); margin-top: 8px">Pop ups, brands and private events.</p>
+          <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 20px"><button onClick="{{ goCollab }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">Start a conversation</button></div>
+        </div>
+        <image-slot id="ms-home-collab" shape="rect" src="assets/photos/collab-gym-shots.webp" placeholder="Ginger shots beside a boxing glove" style="width: 100%; aspect-ratio: 16/10; margin-top: auto"></image-slot>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding: 110px 24px 90px; text-align: center">
+    <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.2rem, 5vw, 3.6rem); color: #0A0A0A">From London to Abuja.</h2>
+    <p style="font-size: 1.2rem; color: rgba(10,10,10,0.72); margin-top: 12px">Same leaf. Same standard. Every street.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; max-width: 1400px; margin: 44px auto 0; text-align: left">
+      <article style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; background: #0A0A0A">
+        <image-slot id="ms-city-london" shape="rect" src="assets/photos/london-cafe-matchas.webp" placeholder="Iced matchas at the London café" style="position: absolute; inset: 0; width: 100%; height: 100%"></image-slot>
+        <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0) 52%)"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #F5F5F7; pointer-events: none">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em">London</h3>
+          <p style="font-size: 1rem; color: rgba(245,245,247,0.8); margin-top: 2px">The original.</p>
+          <div style="pointer-events: auto; margin-top: 10px"></div>
+        </div>
+      </article>
+      <article style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; background: #0A0A0A">
+        <image-slot id="ms-city-atlanta" shape="rect" src="assets/photos/atlanta-ms-pop-up.webp" placeholder="Matcha Street Atlanta pop up" style="position: absolute; inset: 0; width: 100%; height: 100%"></image-slot>
+        <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0) 52%)"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #F5F5F7; pointer-events: none">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em">Atlanta</h3>
+          <p style="font-size: 1rem; color: rgba(245,245,247,0.8); margin-top: 2px">Now pouring stateside.</p>
+          <div style="pointer-events: auto; margin-top: 10px"></div>
+        </div>
+      </article>
+      <article style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; background: #0A0A0A">
+        <image-slot id="ms-city-wuse" shape="rect" src="assets/photos/wuse-bricks-point-sando.webp" placeholder="Bricks Point, Wuse" style="position: absolute; inset: 0; width: 100%; height: 100%"></image-slot>
+        <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0) 52%)"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #F5F5F7; pointer-events: none">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em">Bricks Point</h3>
+          <p style="font-size: 1rem; color: rgba(245,245,247,0.8); margin-top: 2px">Wuse, Abuja.</p>
+          <div style="pointer-events: auto; margin-top: 10px"><button onClick="{{ goWuse }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; font-weight: 400; color: #F5F5F7">Order ›</button></div>
+        </div>
+      </article>
+      <article style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; background: #0A0A0A">
+        <image-slot id="ms-city-maitama" shape="rect" src="assets/photos/maitama-soho-kiosk.webp" placeholder="Matcha Street kiosk at Soho Boulevard, Maitama" style="position: absolute; inset: 0; width: 100%; height: 100%"></image-slot>
+        <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0) 52%)"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #F5F5F7; pointer-events: none">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.6rem; letter-spacing: -0.02em">Soho Boulevard</h3>
+          <p style="font-size: 1rem; color: rgba(245,245,247,0.8); margin-top: 2px">Maitama, Abuja.</p>
+          <div style="pointer-events: auto; margin-top: 10px"><button onClick="{{ goMaitama }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; font-weight: 400; color: #F5F5F7">Order ›</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding: 110px 24px; background: #0A0A0A; color: #F5F5F7; text-align: center">
+    <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.2rem, 5vw, 3.6rem)">One card. Every street.</h2>
+    <p style="font-size: 1.2rem; color: rgba(245,245,247,0.78); margin-top: 12px">Buy nine. The tenth is on us.</p>
+    <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin: 40px auto 0">
+      <sc-for list="{{ demoStamps }}" as="s" hint-placeholder-count="10">
+        <div style="{{ s.style }}">{{ s.label }}</div>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 36px"><button onClick="{{ goClub }}" style="background: #F5F5F7; color: #0A0A0A; border: none; border-radius: 99px; padding: 11px 22px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; font-weight: 300">Join free</button><button onClick="{{ goClub }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; font-weight: 400; color: #F5F5F7">Check my stamps ›</button></div>
+  </section>
+
+  <section style="padding: 12px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 12px">
+      <image-slot id="ms-story-leaf" shape="rounded" radius="22" src="assets/photos/story-leaf-to-cup.webp" placeholder="From leaf to cup" style="width: 100%; aspect-ratio: 4/5; border-radius: 22px"></image-slot>
+      <image-slot id="ms-story-intention" shape="rounded" radius="22" src="assets/photos/story-made-with-intention.webp" placeholder="Matcha, made with intention" style="width: 100%; aspect-ratio: 4/5; border-radius: 22px"></image-slot>
+    </div>
+  </section>
+
+  <section style="padding: 110px 0 120px">
+    <div style="padding: 0 24px; text-align: center">
+      <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.2rem, 5vw, 3.6rem); color: #0A0A0A">On every street.</h2>
+      <p style="font-size: 1.2rem; color: rgba(10,10,10,0.72); margin-top: 12px">Cups, shots, powder and parasols.</p>
+    </div>
+    <div style="display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 44px 24px 8px; scrollbar-width: none">
+        <image-slot id="ms-gal-lewisham" shape="rounded" radius="22" src="assets/photos/gallery-lewisham-community-day.webp" placeholder="Matcha Street drinks at a Lewisham Safer Communities event" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-cups" shape="rounded" radius="22" src="assets/photos/gallery-floating-cups.webp" placeholder="Matcha Street London paper cups" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-tumbler" shape="rounded" radius="22" src="assets/photos/gallery-tumbler.webp" placeholder="Matcha Street Tumbler" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-latte" shape="rounded" radius="22" src="assets/photos/gallery-street-matcha-latte.webp" placeholder="Street Matcha Latte cans" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-powder" shape="rounded" radius="22" src="assets/photos/gallery-pure-powder.webp" placeholder="Pure Matcha Powder pouch" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-counter" shape="rounded" radius="22" src="assets/photos/gallery-cups-counter.webp" placeholder="Cups on a green tiled counter" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-umbrella" shape="rounded" radius="22" src="assets/photos/gallery-umbrella.webp" placeholder="Matcha Street parasol" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-grab" shape="rounded" radius="22" src="assets/photos/gallery-grab-and-go.webp" placeholder="Grab and go container" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-sachets" shape="rounded" radius="22" src="assets/photos/gallery-instant-sachets.webp" placeholder="Instant matcha sachets" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-instant" shape="rounded" radius="22" src="assets/photos/gallery-instant-matcha.webp" placeholder="Instant matcha box" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-stacked" shape="rounded" radius="22" src="assets/photos/gallery-stacked-cups.webp" placeholder="Stacked takeaway cups" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-sift" shape="rounded" radius="22" src="assets/photos/gallery-sifting-matcha.webp" placeholder="Matcha being sifted" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+        <image-slot id="ms-gal-turmeric" shape="rounded" radius="22" src="assets/photos/gallery-turmeric-shot.webp" placeholder="Turmeric shot" style="flex: none; width: min(78vw, 380px); aspect-ratio: 4/5; border-radius: 22px; scroll-snap-align: start"></image-slot>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ onClub }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width: 900px; margin: 0 auto; padding: 60px 24px 78px">
+    <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.034em; text-transform: uppercase; font-weight: 300; color: #0A0A0A; background: none; border: none; cursor: pointer; padding: 0">← Back to site</button>
+    <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.071em; text-transform: uppercase; color: #0A0A0A; font-weight: 300; margin-top: 24px">Matcha Street Club</p>
+    <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: #0A0A0A; margin-top: 0.4rem">Buy 9 drinks. Your 10th is on us.</h2>
+    <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.034em; text-transform: uppercase; color: #0A0A0A; margin-top: 14px; background: rgba(10,10,10,0.07); border: 1px solid rgba(10,10,10,0.3); border-radius: 8px; padding: 8px 12px; display: inline-block">Demo mode, data resets on refresh. Connect the Google Sheet to go live.</p>
+
+    <sc-if value="{{ clubNoCard }}" hint-placeholder-val="{{ true }}">
+      <div style="background: #F5F5F7; border: 2px solid #0A0A0A; border-radius: 18px; padding: 32px; margin-top: 30px; max-width: 520px">
+        <p style="color: rgba(10,10,10,0.78)">Check your stamps or join in 10 seconds, just your phone number.</p>
+        <div style="margin-top: 20px">
+          <label for="clubPhone" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">Phone number</label>
+          <input id="clubPhone" type="tel" value="{{ clubPhone }}" onChange="{{ onClubPhone }}" placeholder="0801 234 5678" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A" />
+        </div>
+        <button onClick="{{ findCard }}" style="width: 100%; margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 13px 24px; font-weight: 300; font-size: 0.8rem; letter-spacing: 0.034em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; background: #0A0A0A; color: #F5F5F7; border: none; cursor: pointer">Find my card</button>
+        <sc-if value="{{ clubNotFound }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 22px; padding-top: 20px; border-top: 1px dashed rgba(10,10,10,0.25)">
+            <p style="font-size: 0.92rem; color: rgba(10,10,10,0.78)">No card yet, join now:</p>
+            <div style="margin-top: 14px">
+              <label for="clubName" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">Your name</label>
+              <input id="clubName" type="text" value="{{ clubName }}" onChange="{{ onClubName }}" placeholder="e.g. Sani" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A" />
+            </div>
+            <button onClick="{{ joinClub }}" style="width: 100%; margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 13px 24px; font-weight: 300; font-size: 0.8rem; letter-spacing: 0.034em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; background: #0A0A0A; color: #F5F5F7; border: none; cursor: pointer">Join the Club</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ clubHasCard }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 12px">
+
+        <div style="background: #0A0A0A; color: #F5F5F7; border-radius: 22px; padding: 32px 34px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+            <div>
+              <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245,245,247,0.72)">{{ tierName }} member · {{ clubId }}</p>
+              <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 2rem; letter-spacing: -0.02em; margin-top: 6px">{{ clubMemberName }}</h3>
+              <p style="font-size: 0.92rem; color: rgba(245,245,247,0.72); margin-top: 4px">Show this card at the till. Staff scan or type your ID.</p>
+            </div>
+            <div style="text-align: right">
+              <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 2.6rem; line-height: 1">{{ clubPoints }}</p>
+              <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245,245,247,0.72); margin-top: 6px">points</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-top: 28px; max-width: 560px">
+            <sc-for list="{{ stamps }}" as="s" hint-placeholder-count="10">
+              <div style="{{ s.style }}">{{ s.label }}</div>
+            </sc-for>
+          </div>
+          <p style="font-size: 0.95rem; color: rgba(245,245,247,0.85); margin-top: 14px">{{ stampsToGo }}</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px">
+            <button onClick="{{ stampWuse }}" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 11px 20px; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.92rem; border: none; cursor: pointer; background: #F5F5F7; color: #0A0A0A">+ Stamp at Bricks Point</button>
+            <button onClick="{{ stampSoho }}" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 11px 20px; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.92rem; border: none; cursor: pointer; background: #F5F5F7; color: #0A0A0A">+ Stamp at Soho Boulevard</button>
+            <sc-if value="{{ canRedeem }}" hint-placeholder-val="{{ false }}"><button onClick="{{ redeemDrink }}" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 11px 20px; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.92rem; border: none; cursor: pointer; background: #0A0A0A; color: #F5F5F7">Redeem free drink</button></sc-if>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px">
+          <div style="background: rgba(10,10,10,0.05); border-radius: 22px; padding: 28px">
+            <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A">Your level</p>
+            <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.8rem; letter-spacing: -0.02em; color: #0A0A0A; margin-top: 6px">{{ tierName }}</h3>
+            <div style="height: 8px; background: rgba(10,10,10,0.1); border-radius: 99px; overflow: hidden; margin-top: 16px"><div style="{{ tierBarStyle }}"></div></div>
+            <p style="font-size: 0.95rem; color: rgba(10,10,10,0.78); margin-top: 10px">{{ tierNext }}</p>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px">
+              <sc-for list="{{ tierLadder }}" as="t" hint-placeholder-count="4">
+                <span style="{{ t.style }}">{{ t.name }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background: rgba(10,10,10,0.05); border-radius: 22px; padding: 28px">
+            <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A">Your numbers</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px">
+              <sc-for list="{{ clubStats }}" as="k" hint-placeholder-count="4">
+                <div>
+                  <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 2.2rem; line-height: 1; color: #0A0A0A">{{ k.value }}</p>
+                  <p style="font-size: 0.88rem; color: rgba(10,10,10,0.78); margin-top: 6px">{{ k.label }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: rgba(10,10,10,0.05); border-radius: 22px; padding: 28px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+            <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A">Badges</p>
+            <p style="font-size: 0.92rem; color: rgba(10,10,10,0.78)">{{ badgeCount }}</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px">
+            <sc-for list="{{ badges }}" as="bd" hint-placeholder-count="8">
+              <div style="{{ bd.style }}">
+                <div style="{{ bd.iconStyle }}">✳</div>
+                <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1rem; margin-top: 10px">{{ bd.name }}</p>
+                <p style="font-size: 0.82rem; opacity: 0.78; margin-top: 2px">{{ bd.hint }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: rgba(10,10,10,0.05); border-radius: 22px; padding: 28px">
+          <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A">Challenges</p>
+          <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 16px">
+            <sc-for list="{{ challenges }}" as="ch" hint-placeholder-count="4">
+              <div>
+                <div style="display: flex; justify-content: space-between; gap: 12px">
+                  <p style="color: #0A0A0A">{{ ch.name }}</p>
+                  <p style="color: rgba(10,10,10,0.78); flex: none">{{ ch.progress }} · +{{ ch.reward }} pts</p>
+                </div>
+                <div style="height: 6px; background: rgba(10,10,10,0.1); border-radius: 99px; overflow: hidden; margin-top: 8px"><div style="{{ ch.barStyle }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 22px; flex-wrap: wrap; align-items: center; margin-top: 8px">
+          <button onClick="{{ demoFive }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.95rem; color: #0A0A0A">Demo: add 5 stamps ›</button>
+          <button onClick="{{ resetCard }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.95rem; color: #0A0A0A">Check a different number ›</button>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+</sc-if>
+
+<sc-if value="{{ onCollab }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width: 760px; margin: 0 auto; padding: 60px 24px 78px">
+    <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.034em; text-transform: uppercase; font-weight: 300; color: #0A0A0A; background: none; border: none; cursor: pointer; padding: 0">← Back</button>
+    <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: #0A0A0A; margin-top: 24px">Events, Partnerships &amp; Collaborations</h2>
+    <p style="max-width: 580px; color: rgba(10,10,10,0.78); margin-top: 0.8rem">Pop up matcha bars, brand collaborations, corporate orders, private events, retail distribution, if there's matcha in the idea, we want to hear it. Fill this in and our partnerships team will come back within two working days.</p>
+
+    <sc-if value="{{ collabSent }}" hint-placeholder-val="{{ false }}">
+      <div style="background: rgba(10,10,10,0.07); border: 2px solid #0A0A0A; border-radius: 18px; padding: 40px; margin-top: 30px; text-align: center">
+        <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.25rem; letter-spacing: -0.02em; color: #0A0A0A">Got it, thank you! ✨</h3>
+        <p style="color: rgba(10,10,10,0.78); margin-top: 10px">Your inquiry is with our partnerships team. Expect a reply within two working days.</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ collabOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="background: #F5F5F7; border: 2px solid #0A0A0A; border-radius: 18px; padding: 32px; margin-top: 30px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <label for="cbType" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">What's this about?</label>
+          <select id="cbType" value="{{ collabType }}" onChange="{{ onCollabType }}" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A">
+            <sc-for list="{{ collabTypes }}" as="o" hint-placeholder-count="6">
+              <option value="{{ o }}">{{ o }}</option>
+            </sc-for>
+          </select>
+        </div>
+        <div>
+          <label for="cbName" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">Your name</label>
+          <input id="cbName" type="text" value="{{ collabName }}" onChange="{{ onCollabName }}" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A" />
+        </div>
+        <div>
+          <label for="cbContact" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">Email or phone</label>
+          <input id="cbContact" type="text" value="{{ collabContact }}" onChange="{{ onCollabContact }}" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A" />
+        </div>
+        <div>
+          <label for="cbMsg" style="display: block; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.049em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-bottom: 6px">Tell us the idea</label>
+          <textarea id="cbMsg" rows="4" value="{{ collabMsg }}" onChange="{{ onCollabMsg }}" style="width: 100%; background: #F5F5F7; border: 2px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A; resize: vertical"></textarea>
+        </div>
+        <p style="color: #B4573F; font-size: 0.85rem; min-height: 1.2em">{{ collabErr }}</p>
+        <button onClick="{{ sendCollab }}" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 14px 26px; font-weight: 300; font-size: 0.8rem; letter-spacing: 0.034em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; background: #0A0A0A; color: #F5F5F7; border: none; cursor: pointer">Send inquiry</button>
+      </div>
+    </sc-if>
+  </section>
+</sc-if>
+
+<sc-if value="{{ onMenu }}" hint-placeholder-val="{{ false }}">
+  <section style="position: relative; overflow: hidden; background: #F5F5F7; border-bottom: 1px solid rgba(10,10,10,0.14)">
+    <img src="assets/asterisk-badge.svg" alt="" aria-hidden="true" style="position: absolute; right: -150px; bottom: -150px; width: 420px; height: 420px; pointer-events: none" />
+    <div style="{{ menuWrapStyle }}">
+      <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; color: #0A0A0A; background: none; border: none; cursor: pointer; padding: 0">← Back</button>
+      <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A; font-weight: 300; margin-top: 22px">{{ stubEyebrow }}</p>
+      <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.18; letter-spacing: -0.03em; color: #0A0A0A; margin-top: 0.4rem">{{ stubTitle }}</h2>
+      <p style="color: rgba(10,10,10,0.78); margin-top: 0.6rem">{{ stubBody }}</p>
+      <div style="{{ menuGridStyle }}">
+      <sc-for list="{{ menuSections }}" as="sec" hint-placeholder-count="3">
+        <div style="{{ menuSecStyle }}">
+          <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; color: #0A0A0A; {{ menuTitleSize }}">{{ sec.title }}</h3>
+          <sc-if value="{{ sec.note }}" hint-placeholder-val="{{ false }}"><p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #0A0A0A; margin-top: 10px">{{ sec.note }}</p></sc-if>
+          <div style="height: 2px; background: rgba(10,10,10,0.14); margin: 22px 0 8px"></div>
+          <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="3">
+            <div style="{{ menuRowStyle }}">
+              <div style="min-width: 0">
+                <h4 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1rem, 2.2vw, 1.4rem); line-height: 1.3; letter-spacing: 0.02em; color: #0A0A0A; {{ menuNameSize }}">{{ it.name }}</h4>
+                <sc-if value="{{ it.hasDesc }}" hint-placeholder-val="{{ true }}"><p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(0.95rem, 1.6vw, 1.1rem); color: rgba(10,10,10,0.78); margin-top: 4px; {{ menuDescSize }}">{{ it.desc }}</p></sc-if>
+              </div>
+              <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(1.8rem, 4.6vw, 3rem); line-height: 1; color: #0A0A0A; flex: none; text-align: right; {{ menuPriceSize }}">{{ it.price }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      </div>
+      <sc-if value="{{ menuNote }}" hint-placeholder-val="{{ false }}"><p style="font-size: 0.85rem; color: rgba(10,10,10,0.78); margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(10,10,10,0.14); max-width: 760px">{{ menuNote }}</p></sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ onAdmin }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 78px; min-height: 60vh">
+    <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; color: #0A0A0A; background: none; border: none; cursor: pointer; padding: 0">← Back to site</button>
+    <sc-if value="{{ adminLocked }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width: 420px; margin-top: 26px">
+        <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: #0A0A0A">Staff log in</h2>
+        <p style="color: rgba(10,10,10,0.78); margin-top: 10px">The Club dashboard is for Matcha Street staff only.</p>
+        <div style="margin-top: 24px">
+          <label for="staffUser" style="display: block; font-size: 0.85rem; color: rgba(10,10,10,0.78); margin-bottom: 6px">Staff username</label>
+          <input id="staffUser" type="text" autocomplete="username" value="{{ adminUser }}" onChange="{{ onAdminUser }}" style="width: 100%; background: #F5F5F7; border: 1.5px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif" />
+        </div>
+        <div style="margin-top: 14px">
+          <label for="staffPass" style="display: block; font-size: 0.85rem; color: rgba(10,10,10,0.78); margin-bottom: 6px">Password</label>
+          <input id="staffPass" type="password" autocomplete="current-password" value="{{ adminPass }}" onChange="{{ onAdminPass }}" style="width: 100%; background: #F5F5F7; border: 1.5px solid rgba(10,10,10,0.25); border-radius: 12px; padding: 13px 15px; color: #0A0A0A; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif" />
+        </div>
+        <p style="color: #B4573F; font-size: 0.88rem; min-height: 1.3em; margin-top: 10px">{{ adminErr }}</p>
+        <button onClick="{{ adminLogin }}" style="margin-top: 6px; background: #0A0A0A; color: #F5F5F7; border: none; border-radius: 99px; padding: 12px 26px; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem">Log in</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ adminAuthed }}" hint-placeholder-val="{{ false }}">
+      <div>
+    <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A; font-weight: 300; margin-top: 22px">Staff access only</p>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 0.4rem">
+      <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: #0A0A0A">Club, Staff Dashboard</h2>
+      <button onClick="{{ resetAll }}" style="display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 12px 22px; font-weight: 300; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; background: #F5F5F7; color: #0A0A0A; border: 2px solid #0A0A0A; cursor: pointer">Reset all data</button>
+    </div>
+    <p style="color: rgba(10,10,10,0.78); margin-top: 0.6rem; max-width: 620px">Orders, club members, inquiries and stamps from this session. Everything starts at zero; connect the Google Sheet to keep records between visits.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 30px">
+      <sc-for list="{{ adminStats }}" as="k" hint-placeholder-count="5">
+        <div style="background: #F5F5F7; border: 2px solid #0A0A0A; border-radius: 14px; padding: 22px">
+          <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 2.2rem; line-height: 1; color: #0A0A0A">{{ k.value }}</p>
+          <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.114em; text-transform: uppercase; color: rgba(10,10,10,0.78); margin-top: 10px">{{ k.label }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top: 26px; background: #F5F5F7; border: 2px dashed rgba(10,10,10,0.35); border-radius: 16px; padding: 36px; text-align: center">
+      <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.143em; text-transform: uppercase; color: rgba(10,10,10,0.78)">{{ adminEmpty }}</p>
+    </div>
+  
+        <button onClick="{{ adminLogout }}" style="margin-top: 26px; background: none; border: none; padding: 0; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.95rem; color: #0A0A0A">Log out ›</button>
+      </div>
+    </sc-if>
+  </section>
+</sc-if>
+
+<sc-if value="{{ onStub }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width: 1200px; margin: 0 auto; padding: 78px 24px; min-height: 60vh">
+    <button onClick="{{ goHome }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.034em; text-transform: uppercase; font-weight: 300; color: #0A0A0A; background: none; border: none; cursor: pointer; padding: 0">← Back</button>
+    <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.071em; text-transform: uppercase; color: #0A0A0A; font-weight: 300; margin-top: 22px">{{ stubEyebrow }}</p>
+    <h2 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: #0A0A0A; margin-top: 0.4rem">{{ stubTitle }}</h2>
+    <p style="max-width: 580px; color: rgba(10,10,10,0.78); margin-top: 0.8rem">{{ stubBody }}</p>
+    <sc-if value="{{ hasStubImage }}" hint-placeholder-val="{{ true }}">
+      <img loading="lazy" decoding="async" src="{{ stubImage }}" alt="{{ stubImageAlt }}" style="display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; border: 2px solid #0A0A0A; border-radius: 16px; margin-top: 30px" />
+    </sc-if>
+    <sc-if value="{{ hasStubProducts }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 30px">
+        <sc-for list="{{ stubProducts }}" as="pr" hint-placeholder-count="4">
+          <div style="background: rgba(10,10,10,0.05); border-radius: 22px; overflow: hidden">
+            <sc-if value="{{ pr.image }}" hint-placeholder-val="{{ false }}"><img loading="lazy" decoding="async" src="{{ pr.image }}" alt="{{ pr.name }}" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover" /></sc-if>
+            <div style="padding: 28px 24px">
+            <p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0A0A0A">{{ pr.size }}</p>
+            <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1.5rem; letter-spacing: -0.02em; color: #0A0A0A; margin-top: 8px">{{ pr.name }}</h3>
+            <p style="color: rgba(10,10,10,0.78); margin-top: 6px">{{ pr.desc }}</p>
+            <sc-if value="{{ pr.price }}" hint-placeholder-val="{{ true }}"><p style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.25rem; color: #0A0A0A; margin-top: 14px">{{ pr.price }}</p></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 34px">
+      <a href="https://wa.me/2349152587223" target="_blank" rel="noopener" style="background: #0A0A0A; color: #F5F5F7; border-radius: 99px; padding: 11px 22px; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.98rem; text-decoration: none">{{ stubCta }}</a>
+      <a href="tel:+2349152587223" style="color: #0A0A0A; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.05rem; text-decoration: none">Call +234 915 258 7223 ›</a>
+    </div>
+  </section>
+</sc-if>
+
+<footer style="position: relative; overflow: hidden; background: #0A0A0A; color: rgba(245,245,247,0.78); padding: 54px 0 28px">
+  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding-bottom: 32px; border-bottom: 1px solid rgba(245,245,247,0.18)">
+      <div>
+        <img src="assets/logo-cream.svg" alt="Matcha Street London" style="height: 52px; width: auto; display: block" />
+        <p style="font-size: 0.88rem; max-width: 320px; margin-top: 12px">Whisked fresh, weighed to the gram, consistent in every cup, Abuja's home of matcha.</p>
+      </div>
+      <div>
+        <h5 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.057em; text-transform: uppercase; color: #F5F5F7; margin-bottom: 12px">Find us</h5>
+        <p style="font-size: 0.88rem">London, United Kingdom</p>
+        <p style="font-size: 0.88rem">Atlanta, United States</p>
+        <p style="font-size: 0.88rem">Bricks Point, Wuse, Abuja</p>
+        <p style="font-size: 0.88rem">No. 56 Nile Street, Soho Boulevard, Maitama</p>
+      </div>
+      <div>
+        <h5 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.057em; text-transform: uppercase; color: #F5F5F7; margin-bottom: 12px">Hours</h5>
+        <p style="font-size: 0.88rem">Every day · 10am to 10pm</p>
+        <p style="font-size: 0.88rem"><a href="tel:+2349152587223" style="color: inherit">+234 915 258 7223</a></p>
+        <p style="font-size: 0.88rem">Order pickup via WhatsApp</p>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 18px; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.01em; flex-wrap: wrap; gap: 8px">
+      <span>© 2026 MATCHA STREET · ABUJA · LONDON, MS·III</span>
+      <a href="https://megasisnetwork.co.uk" target="_blank" rel="noopener" style="color: rgba(245,245,247,0.72); text-decoration: none">Powered by <span style="color: #F5F5F7; text-decoration: underline; text-underline-offset: 3px">Megasis Network</span></a>
+      <button onClick="{{ goAdmin }}" style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.01em; color: rgba(245,245,247,0.72); background: none; border: none; cursor: pointer">Admin Portal</button>
+    </div>
+  </div>
+</footer>
+
+<div onClick="{{ closeCart }}" style="{{ overlayStyle }}"></div>
+<aside aria-label="Your cart" style="{{ drawerStyle }}">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 2px solid #0A0A0A">
+    <h3 style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: 1rem; letter-spacing: -0.02em; color: #0A0A0A">Your cart</h3>
+    <button onClick="{{ closeCart }}" aria-label="Close cart" style="font-size: 1.5rem; color: #0A0A0A; background: none; border: none; cursor: pointer; line-height: 1">×</button>
+  </div>
+  <div style="flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+      <p style="text-align: center; color: rgba(10,10,10,0.78); padding: 50px 10px; font-size: 0.95rem">Your cart is empty.</p>
+    </sc-if>
+    <sc-for list="{{ cartLines }}" as="c" hint-placeholder-count="0">
+      <div style="display: flex; gap: 12px; align-items: center; background: #F5F5F7; border: 1.5px solid rgba(10,10,10,0.18); border-radius: 12px; padding: 12px">
+        <div style="flex: 1; min-width: 0">
+          <h4 style="font-size: 0.9rem; color: #0A0A0A">{{ c.name }}</h4>
+          <span style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.8rem">{{ c.priceLabel }}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button onClick="{{ c.dec }}" aria-label="Decrease" style="width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid #0A0A0A; color: #0A0A0A; font-weight: 300; background: none; cursor: pointer">−</button>
+          <span style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; min-width: 18px; text-align: center; font-size: 0.85rem">{{ c.qty }}</span>
+          <button onClick="{{ c.inc }}" aria-label="Increase" style="width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid #0A0A0A; color: #0A0A0A; font-weight: 300; background: none; cursor: pointer">+</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="border-top: 2px solid #0A0A0A; padding: 18px 22px; background: rgba(10,10,10,0.07)">
+    <div style="display: flex; justify-content: space-between; font-weight: 300; margin-bottom: 12px"><span>Total</span><span style="font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 1.1rem; color: #0A0A0A">{{ cartTotal }}</span></div>
+    <button onClick="{{ checkout }}" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; padding: 13px 24px; font-weight: 300; font-size: 0.8rem; letter-spacing: 0.034em; text-transform: uppercase; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; background: #0A0A0A; color: #F5F5F7; border: none; cursor: pointer">Checkout on WhatsApp</button>
+  </div>
+</aside>
+
+<div style="{{ toastStyle }}">{{ toast }}</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const WHATSAPP = "2349152587223";
+const ngn = n => "₦" + n.toLocaleString("en-NG");
+
+const MENU_WUSE = [{"title": "Matcha", "items": [{"name": "White Chocolate Special", "price": "₦8,000 | ₦10,000", "desc": "", "hasDesc": false}, {"name": "Golden Caramel", "price": "₦8,000 | ₦10,000", "desc": "", "hasDesc": false}, {"name": "Coconut Cloud", "price": "₦8,000 | ₦10,000", "desc": "", "hasDesc": false}, {"name": "Vanilla Dream", "price": "₦8,000 | ₦10,000", "desc": "", "hasDesc": false}, {"name": "Strawberry", "price": "₦8,000 | ₦10,000", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Signature Mocktails", "items": [{"name": "Aqua Lemonada", "price": "₦7,500", "desc": "", "hasDesc": false}, {"name": "Midnight Passion", "price": "₦7,500", "desc": "", "hasDesc": false}, {"name": "Strawberry Sunset", "price": "₦7,500", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Bricks Boba", "items": [{"name": "Oreo Craze", "price": "₦11,500", "desc": "", "hasDesc": false}, {"name": "Strawberry Barbie", "price": "₦11,500", "desc": "", "hasDesc": false}, {"name": "Peanut Elixir", "price": "₦11,500", "desc": "", "hasDesc": false}, {"name": "Caramel Crunch", "price": "₦11,500", "desc": "", "hasDesc": false}, {"name": "Malt Magic", "price": "₦11,500", "desc": "", "hasDesc": false}, {"name": "Daredevil", "price": "₦11,500", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Coffee", "items": [{"name": "Americano", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Cappuccino", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Espresso", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Iced Coffee", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Caramel Latte", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Mocha Latte", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Caramel Macchiato", "price": "TBC", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Non Coffee", "items": [{"name": "Hot Chocolate", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Tea", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Spicy Iced Tea", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Milkshake", "price": "TBC", "desc": "Oreo, Vanilla, Strawberry or Banana", "hasDesc": true}, {"name": "Soft Drinks", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Water", "price": "TBC", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Juice", "items": [{"name": "Pineapple", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Orange", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Watermelon", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Mojito", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Classic Lemonade", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Chapman", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Fruit Punch", "price": "TBC", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Sandos", "items": [{"name": "The Soho Club", "price": "₦6,500", "desc": "Grilled chicken, lettuce, tomato, cucumber, cheddar, house mayo and Dijon", "hasDesc": true}, {"name": "The Londoner", "price": "₦6,000", "desc": "Roast beef, caramelised onions, cheddar, rocket, pickles and mayo", "hasDesc": true}, {"name": "The Green One (V)", "price": "₦6,500", "desc": "Avocado, cucumber, rocket, tomato, feta, pesto and lemon dressing", "hasDesc": true}, {"name": "Tuna Melt", "price": "₦5,500", "desc": "Seasoned tuna, cheddar, lettuce and house mayo, toasted", "hasDesc": true}], "note": ""}, {"title": "Toasties", "items": [{"name": "Truffle Mushroom Melt (V)", "price": "₦6,500", "desc": "Mushroom, mozzarella, cheddar, caramelised onions and truffle mayo", "hasDesc": true}, {"name": "Triple Cheese (V)", "price": "₦6,500", "desc": "Mozzarella, cheddar, parmesan and house herb butter", "hasDesc": true}, {"name": "Turkey & Cheese", "price": "₦6,500", "desc": "Turkey, cheddar, tomato, rocket and Dijon mayo", "hasDesc": true}], "note": ""}, {"title": "Appetizers", "items": [{"name": "Chicken 11", "price": "₦14,000", "desc": "Crispy hot chicken with a Thai style glaze", "hasDesc": true}, {"name": "Shrimp Tempura Basket", "price": "₦15,000", "desc": "Crispy shrimp with dynamite sauce", "hasDesc": true}, {"name": "Fried Rice Balls, Suya Beef", "price": "₦12,000", "desc": "On a bed of tomato sauce", "hasDesc": true}, {"name": "Sausages Flambé", "price": "₦12,000", "desc": "Homemade uziza spiced sausages in tomato and onion sauce, with cheese and chimichurri", "hasDesc": true}, {"name": "Suya Skewers (3)", "price": "₦8,000", "desc": "Chicken or beef", "hasDesc": true}, {"name": "Spring Rolls (4 pcs)", "price": "₦6,500", "desc": "", "hasDesc": false}, {"name": "Samosa (4 pcs)", "price": "₦7,000", "desc": "", "hasDesc": false}, {"name": "Meat Pie (4 pcs)", "price": "₦7,000", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Salads", "items": [{"name": "Caesar Salad", "price": "₦18,000", "desc": "Lettuce, cherry tomatoes, parmesan and our special Caesar sauce", "hasDesc": true}, {"name": "Beef Salad", "price": "₦16,000", "desc": "Beef slices, lettuce, charred peppers, thyme, lemon dressing and sauce", "hasDesc": true}, {"name": "Greek Salad (V)", "price": "₦10,000", "desc": "Lettuce, tomato, cucumber, thyme and feta with lemon oil dressing", "hasDesc": true}, {"name": "Steamed Veggies (V)", "price": "TBC", "desc": "Bell pepper, carrot, onion, broccoli, cauliflower and cabbage", "hasDesc": true}], "note": ""}, {"title": "Soups", "items": [{"name": "Lentil Soup (V)", "price": "₦11,000", "desc": "Lentils, onion, carrot and potato, with baguette and olive oil", "hasDesc": true}, {"name": "Seafood Soup", "price": "₦20,000", "desc": "Bisque with seasonal seafood and spicy rouille on the side", "hasDesc": true}], "note": ""}, {"title": "Burgers & Bruschetta", "note": "Served with fries unless noted", "items": [{"name": "Chicken Burger", "price": "₦13,000", "desc": "Marinated chicken breast, lettuce, tomato, pickles and cheesy sauce", "hasDesc": true}, {"name": "Beef Burger", "price": "₦13,000", "desc": "Seasoned beef patty, caramelised onion, grilled tomato and cheesy sauce", "hasDesc": true}, {"name": "Cured Salmon Bruschetta", "price": "₦15,000", "desc": "Smoked salmon, cream cheese, dill, capers and lemon herb butter (no fries)", "hasDesc": true}]}, {"title": "Pasta", "items": [{"name": "Spaghetti Pesto à la Suya", "price": "₦15,000", "desc": "Homemade basil pesto with parmesan and Nigerian Suya", "hasDesc": true}, {"name": "Penne Arrabbiata (Spicy)", "price": "₦15,000", "desc": "Tomato sauce with herbs, chilli and parmesan", "hasDesc": true}, {"name": "Spaghetti Creamy Pink", "price": "₦17,000", "desc": "Creamy tomato sauce with parmesan", "hasDesc": true}, {"name": "Chicken Alfredo", "price": "₦18,000", "desc": "Penne, chicken and mushroom in a white sauce", "hasDesc": true}, {"name": "Penne Shrimp, Smoked Fish", "price": "₦20,000", "desc": "Bisque, shrimp, homemade smoked fish, cream and pepper", "hasDesc": true}], "note": ""}, {"title": "Main Course", "items": [{"name": "Grilled Salmon", "price": "₦50,000", "desc": "Fresh salmon, grilled and smoked over two kinds of wood", "hasDesc": true}, {"name": "Braised Lamb", "price": "₦26,000", "desc": "À notre façon: lamb braised our way", "hasDesc": true}, {"name": "Chicken Peanut Butter Sauce", "price": "₦23,000", "desc": "Our speciality from around the world", "hasDesc": true}, {"name": "Roulade de Poulet", "price": "₦22,000", "desc": "Chicken breast stuffed with double cheese", "hasDesc": true}, {"name": "Filet Mignon", "price": "₦20,000", "desc": "Australian beef filet, grilled to perfection", "hasDesc": true}, {"name": "From Sea to Your Table", "price": "Ask", "desc": "Kindly ask your waiter for today’s catch", "hasDesc": true}], "note": ""}, {"title": "Sides", "note": "Pick a side with your main", "items": [{"name": "French Fries", "price": "₦3,500", "desc": "", "hasDesc": false}, {"name": "Mashed Potato", "price": "₦3,500", "desc": "", "hasDesc": false}, {"name": "Crispy Baby Potatoes, Herbs", "price": "₦4,500", "desc": "", "hasDesc": false}, {"name": "Sautéed Vegetables", "price": "₦5,000", "desc": "", "hasDesc": false}, {"name": "Coconut Steamed Thai Rice", "price": "₦8,000", "desc": "", "hasDesc": false}]}, {"title": "Add ons", "items": [{"name": "Cheese", "price": "₦4,000", "desc": "", "hasDesc": false}, {"name": "French Fries", "price": "₦3,500", "desc": "", "hasDesc": false}, {"name": "Coleslaw", "price": "₦4,000", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Sauces", "note": "₦5,000 each", "items": [{"name": "Lemon Wild Herbs", "price": "", "desc": "With salmon", "hasDesc": true}, {"name": "Mushroom", "price": "", "desc": "With chicken and beef", "hasDesc": true}, {"name": "Pepper", "price": "", "desc": "", "hasDesc": false}, {"name": "Mustard", "price": "", "desc": "With beef", "hasDesc": true}, {"name": "Pickles", "price": "", "desc": "With fish", "hasDesc": true}]}, {"title": "Breakfast Extras", "items": [{"name": "Egg · Sausage · Baked Beans · Bread · Butter · Jam · Ketchup", "price": "", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Desserts", "items": [{"name": "Cheesecake of the Day", "price": "₦8,000", "desc": "", "hasDesc": false}, {"name": "Chocolate Cake", "price": "₦6,500", "desc": "", "hasDesc": false}, {"name": "Carrot Cake", "price": "₦6,500", "desc": "", "hasDesc": false}, {"name": "Rosemary Cake", "price": "₦6,500", "desc": "", "hasDesc": false}, {"name": "Loaded Brownies", "price": "₦6,500", "desc": "", "hasDesc": false}, {"name": "Mini Cake Combo", "price": "₦5,000", "desc": "", "hasDesc": false}, {"name": "Pudding", "price": "₦5,000", "desc": "", "hasDesc": false}, {"name": "Fruit Cake", "price": "₦3,500 | ₦12,000", "desc": "", "hasDesc": false}, {"name": "English Cake", "price": "₦3,500 | ₦12,000", "desc": "", "hasDesc": false}, {"name": "Banana Cake", "price": "₦3,500 | ₦12,000", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Pastries", "items": [{"name": "Cookies (3 pcs)", "price": "₦3,500", "desc": "", "hasDesc": false}, {"name": "Oatmeal Cookie", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Shortbread Roll", "price": "TBC", "desc": "", "hasDesc": false}, {"name": "Apple Crumble Slice", "price": "TBC", "desc": "", "hasDesc": false}], "note": ""}, {"title": "Majlis Fridays", "note": "Every Friday · 4:00 to 9:30 PM · 0909 999 9620", "items": [{"name": "Shisha", "price": "₦15,000", "desc": "Magic Love · Mint · Swiss Bonbon · Milk · Apple", "hasDesc": true}, {"name": "Tea (per pot)", "price": "₦5,000", "desc": "Arabian · Chai / Karak · Herbal", "hasDesc": true}, {"name": "BBQ Wings", "price": "₦16,600", "desc": "Friday bite", "hasDesc": true}, {"name": "Chicken 11", "price": "₦15,750", "desc": "Friday bite", "hasDesc": true}, {"name": "Sausage Flambé", "price": "₦13,500", "desc": "Friday bite", "hasDesc": true}, {"name": "Suya Skewers", "price": "₦9,000", "desc": "Friday bite", "hasDesc": true}, {"name": "Friends Majlis", "price": "₦33,176", "desc": "Signature combo: 1 shisha, 1 Arabian or Karak tea, 1 protein bite", "hasDesc": true}, {"name": "Majlis Oasis", "price": "₦54,227", "desc": "Signature combo: 1 premium shisha, 2 teas, 2 protein bites, water", "hasDesc": true}, {"name": "Royal Lounge", "price": "₦84,184", "desc": "Signature combo: 2 shisha, 4 teas, 3 protein bites, mixed nuts", "hasDesc": true}]}];
+const MENU_WUSE_NOTE = "(V) Vegetarian. Some items may contain nuts, colourants or preservatives. Non halal and non kosher foods are also prepared on the premises. Orders & reservations: +234 915 258 7223. Prices with two figures are regular | large., means price to be confirmed.";
+
+const MENU = [{"title": "Sandos", "items": [{"name": "The Soho Club", "price": "₦6,500", "desc": "Grilled chicken, crispy lettuce, tomato, cucumber, cheddar, house mayo & Dijon mustard", "hasDesc": true}, {"name": "The Londoner", "price": "₦6,000", "desc": "Roast beef, caramelised onions, cheddar, rocket, pickles & mayo", "hasDesc": true}, {"name": "Chicken Pesto", "price": "₦6,500", "desc": "Grilled chicken, basil pesto, mozzarella, tomato, rocket & parmesan", "hasDesc": true}, {"name": "The Green One", "price": "₦6,500", "desc": "Avocado, cucumber, rocket, tomato, feta, pesto & lemon dressing", "hasDesc": true}, {"name": "Tuna Melt", "price": "₦5,500", "desc": "Seasoned tuna, cheddar, lettuce & house mayo, toasted until golden", "hasDesc": true}], "note": ""}, {"title": "Toasties", "items": [{"name": "Truffle Mushroom Melt", "price": "₦6,500", "desc": "Mushroom, mozzarella, cheddar, caramelised onions & truffle mayo", "hasDesc": true}, {"name": "Three Cheese", "price": "₦6,500", "desc": "Mozzarella, cheddar, parmesan & house herb butter", "hasDesc": true}, {"name": "Turkey & Cheese", "price": "₦6,500", "desc": "Turkey, cheddar, tomato, rocket & Dijon mayo", "hasDesc": true}], "note": ""}, {"title": "Mains", "items": [{"name": "Lasagne", "price": "₦7,500", "desc": "Layered beef ragù, béchamel, mozzarella & parmesan, baked until bubbling", "hasDesc": true}, {"name": "Alfredo Pasta", "price": "₦10,000", "desc": "Fettuccine in parmesan cream with garlic butter & cracked black pepper", "hasDesc": true}, {"name": "Chicken Escalope with Cheese", "price": "₦7,500", "desc": "Crumbed chicken breast under melted mozzarella, with rocket & lemon", "hasDesc": true}, {"name": "Fish & Chips", "price": "₦10,500", "desc": "Battered fish, skin on chips, tartare sauce & lemon", "hasDesc": true}, {"name": "Truffle Wedges & Steak", "price": "₦15,500", "desc": "Grilled steak, skin on truffle parmesan wedges & house sauce", "hasDesc": true}], "note": ""}, {"title": "Pizza", "items": [{"name": "Margherita", "price": "₦13,000", "desc": "San Marzano tomato, fior di latte, basil & olive oil · ₦3,000 per slice", "hasDesc": true}, {"name": "Pepperoni", "price": "₦15,500", "desc": "Tomato, mozzarella & spiced pepperoni, finished with chilli honey · ₦3,500 per slice", "hasDesc": true}, {"name": "Napoletana", "price": "₦14,500", "desc": "Tomato, mozzarella, anchovies, capers, black olives & oregano · ₦4,000 per slice", "hasDesc": true}, {"name": "Capricciosa", "price": "₦16,000", "desc": "Tomato, mozzarella, mushrooms, artichokes & olives · ₦4,500 per slice", "hasDesc": true}], "note": ""}, {"title": "Breakfast", "items": [{"name": "Sunrise Brioche Toast", "price": "₦10,500", "desc": "Savory or sweet. Savory: scrambled eggs, turkey & cheese of choice. Sweet: berries, mascarpone & maple", "hasDesc": true}, {"name": "Boulevard Breakfast", "price": "₦16,500", "desc": "Eggs your way, beef sausage, turkey rashers, hash brown, mushrooms, beans & toasted sourdough", "hasDesc": true}, {"name": "Hikari Soufflé Pancakes", "price": "₦13,500", "desc": "White chocolate. Three tall soufflé pancakes, white chocolate sauce, berries & whipped cream", "hasDesc": true}, {"name": "Acai Bowl", "price": "₦12,500", "desc": "Acai blended with banana, topped with granola, berries, coconut & honey", "hasDesc": true}, {"name": "Granola Bowl", "price": "₦9,500", "desc": "House granola, Greek yoghurt, seasonal fruit & honey", "hasDesc": true}], "note": ""}, {"title": "Sides", "items": [{"name": "Skin on Truffle Parmesan Wedges", "price": "₦5,000", "desc": "Skin on wedges tossed in truffle oil, parmesan & parsley", "hasDesc": true}, {"name": "Chicken Caesar Salad", "price": "₦11,500", "desc": "Grilled chicken, romaine, parmesan, croutons & Caesar dressing", "hasDesc": true}], "note": ""}, {"title": "Matchas", "items": [{"name": "Caramel Matcha", "price": "₦9,000", "desc": "Ceremonial matcha over milk with salted caramel", "hasDesc": true}, {"name": "Strawberry Matcha", "price": "₦9,000", "desc": "Strawberry purée layered under matcha and milk", "hasDesc": true}, {"name": "White Chocolate Matcha", "price": "₦9,000", "desc": "Matcha whisked with white chocolate and milk", "hasDesc": true}, {"name": "Vanilla Matcha", "price": "₦9,000", "desc": "Matcha with Madagascan vanilla and milk", "hasDesc": true}], "note": ""}, {"title": "Mocktails", "items": [{"name": "Strawberry Blast", "price": "₦5,000", "desc": "Strawberry, lime & soda over crushed ice", "hasDesc": true}, {"name": "Passionfruit Mojito", "price": "₦5,500", "desc": "Passionfruit, mint, lime & soda", "hasDesc": true}, {"name": "Red Bull Freezer", "price": "₦5,000", "desc": "Red Bull blended with ice & berry syrup", "hasDesc": true}, {"name": "Sour Lemonada", "price": "₦5,000", "desc": "Fresh lemon, mint & a sour finish", "hasDesc": true}], "note": ""}, {"title": "Water", "items": [{"name": "Still Water", "price": "₦2,000", "desc": "50cl bottled", "hasDesc": true}, {"name": "Voss Water", "price": "₦5,500", "desc": "Still or sparkling, 37.5cl glass bottle", "hasDesc": true}], "note": ""}];
+
+const STAFF_LOGIN = { user: "staff", pass: "matchastreet2026" };
+
+const TIERS = [
+  { name: "Leaf", min: 0 },
+  { name: "Whisk", min: 10 },
+  { name: "Ceremonial", min: 25 },
+  { name: "Grand Master", min: 50 },
+];
+const tierFor = total => TIERS.filter(t => total >= t.min).pop();
+const BADGES = [
+  { name: "First Sip", hint: "Your first stamp", test: c => c.total >= 1 },
+  { name: "Halfway", hint: "5 stamps on one card", test: c => c.stamps >= 5 || c.earned + c.redeemed >= 1 },
+  { name: "Full Card", hint: "Fill a card", test: c => c.earned + c.redeemed >= 1 },
+  { name: "Treat Yourself", hint: "Redeem a free drink", test: c => c.redeemed >= 1 },
+  { name: "Two Streets", hint: "Visit Bricks Point and Soho", test: c => c.wuse >= 1 && c.soho >= 1 },
+  { name: "Regular", hint: "10 drinks", test: c => c.total >= 10 },
+  { name: "Ceremonial", hint: "25 drinks", test: c => c.total >= 25 },
+  { name: "Club Legend", hint: "50 drinks", test: c => c.total >= 50 },
+];
+const CHALLENGES = [
+  { id: "both", name: "Visit both cafés", goal: 2, reward: 30, value: c => (c.wuse ? 1 : 0) + (c.soho ? 1 : 0) },
+  { id: "five", name: "Collect 5 stamps", goal: 5, reward: 20, value: c => c.total },
+  { id: "soho3", name: "Three drinks at Soho Boulevard", goal: 3, reward: 25, value: c => c.soho },
+  { id: "whisk", name: "Reach Whisk level", goal: 10, reward: 50, value: c => c.total },
+];
+
+const COLLAB_TYPES = ["Event / pop up", "Brand collaboration", "Partnership", "Corporate order", "Retail distribution", "Something else"];
+
+const NAV = [
+  { id: "shots", label: "Shots" },
+  { id: "powder", label: "Powder" },
+  { id: "merch", label: "Merch" },
+  { id: "club", label: "Club" },
+  { id: "events", label: "Events" },
+  { id: "wholesale", label: "Wholesale" },
+];
+
+const STUBS = {
+  "menu-wuse": { eyebrow: "Bricks Point × Matcha Street · Wuse 2", title: "Menu, Bricks Point", body: "11 Adzope Crescent, Wuse 2 · Every day · 10am to 10pm · +234 915 258 7223 · pickup & delivery." },
+  "menu-maitama": { eyebrow: "The New Classics · Soho Boulevard", title: "Menu, Soho Boulevard", body: "No. 56 Nile Street, Maitama · Every day · 3pm to 10pm · +234 915 258 7223 · pickup & delivery." },
+  shots: { eyebrow: "Fresh · Raw · No shortcuts", title: "Real Shots.", body: "Cold pressed wellness shots for steady, calm energy. No crash, no jitters. Grab one from the fridge or order a crate.", cta: "Order shots on WhatsApp", products: [{"name": "Ginger Shot", "size": "100ml", "price": "₦3,000", "desc": "Cold pressed ginger with a fiery kick."}, {"name": "Turmeric Shot", "size": "100ml", "price": "₦3,000", "desc": "Cold pressed turmeric, bright and earthy."}, {"name": "Matcha Shot", "size": "100ml", "price": "₦3,000", "desc": "Ceremonial grade matcha in one quick, clean shot."}], image: "assets/photos/banner-shots-trio.webp", imageAlt: "Turmeric, matcha and ginger shots" },
+  powder: { eyebrow: "Vibrant · Smooth · Antioxidant rich", title: "Pure Matcha.", body: "Ceremonial grade matcha powder for lattes, smoothies and baking. Steady, calm energy, no crash, no jitters. Order your first pack, try it for a week and feel the difference in your energy and focus.", cta: "Order powder on WhatsApp", products: [{"name": "Matcha Powder", "size": "50g", "price": "₦25,000", "desc": "Ceremonial grade. For lattes, smoothies and baking."}, {"name": "Matcha Powder", "size": "100g", "price": "₦45,000", "desc": "Ceremonial grade. For lattes, smoothies and baking."}, {"name": "Matcha Powder", "size": "250g", "price": "₦100,000", "desc": "Ceremonial grade. For lattes, smoothies and baking."}, {"name": "Bulk Matcha", "size": "Minimum 2kg", "price": "₦250,000 / kg", "desc": "For cafés, gyms, spas and retailers."}], image: "assets/photos/banner-sifting-matcha.webp", imageAlt: "Matcha powder being sifted into a bowl" },
+  merch: { cta: "Ask about merch on WhatsApp", products: [{"name": "Matcha Street Tumbler, Black", "size": "Merch", "price": "Coming soon", "desc": "Black lid, forest green fade and the ms London mark.", "image": "assets/photos/merch-tumbler-black.webp"}, {"name": "Matcha Street Tumbler, White", "size": "Merch", "price": "Coming soon", "desc": "Green lid, white body and a wrist strap.", "image": "assets/photos/merch-tumbler-white.webp"}, {"name": "Matcha Street Club Tee", "size": "Merch", "price": "Coming soon", "desc": "White tee. All streets lead to Matcha Street on the back.", "image": "assets/photos/merch-club-tee-back.webp"}, {"name": "ms Logo Tee", "size": "Merch", "price": "Coming soon", "desc": "White tee with a small ms mark on the chest.", "image": "assets/photos/merch-logo-tee-front.webp"}], eyebrow: "Wear the street", title: "Merch", body: "Tumblers and tees in the same design as the cups. Coming soon." , image: "assets/photos/banner-tumbler.webp", imageAlt: "Matcha Street Tumbler" },
+  club: { eyebrow: "Matcha Street Club", title: "Buy 9 drinks. Your 10th is on us.", body: "Join with just your phone number at the till or right here. Members get first taste of every new drink, a birthday drink, and member only offers." },
+  events: { cta: "RSVP on WhatsApp", products: [{"size": "26 to 27 Dec 2026", "name": "Winter Wonderland Abuja", "desc": "A ticketed festive food and drink market presented by Soho Boulevard. Find Matcha Street pouring all weekend.", "price": "Soho Boulevard, Maitama"}, {"size": "31 Dec 2026", "name": "New Year’s with Matcha Street", "desc": "See out 2026 and welcome 2027 with us. Details coming soon.", "price": "Details coming soon"}, {"size": "Date to be announced", "name": "The New Classics, Collection 01", "desc": "The release of our new matchas, sandos and toasties. Be first to taste them.", "price": "Bricks Point and Soho Boulevard"}, {"size": "14 Feb 2027", "name": "Valentine’s at Matcha Street", "desc": "Matcha for two. Specials and details coming soon.", "price": "Details coming soon"}], eyebrow: "Towncrier · Coming up", title: "Events & news", body: "Every new drink, launch and announcement, cried here first. Plus tastings and pop ups across our cities. RSVP on WhatsApp and we'll save you a cup.", image: "assets/photos/banner-pilates-session.webp", imageAlt: "Pilates session with Matcha Street" },
+  collab: { eyebrow: "Work with us", title: "Events, Partnerships & Collaborations", body: "Pop up matcha bars, brand collaborations, corporate orders, private events, retail distribution, if there's matcha in the idea, we want to hear it." },
+  wholesale: { eyebrow: "For businesses", title: "Let’s talk supply.", body: "Cafés, gyms, spas, offices and retailers: stock Matcha Street matcha and shots with reliable supply and wholesale pricing built around your order volume. Wholesale and retail orders welcome.", cta: "Talk supply on WhatsApp", products: [{"name": "Bulk Matcha Powder", "size": "Minimum 2kg", "price": "₦250,000 / kg", "desc": "Ceremonial grade matcha with reliable supply."}, {"name": "Wellness Shots", "size": "Ginger · Turmeric · Matcha", "price": "₦3,000 / bottle", "desc": "Cold pressed, fridge ready 100ml shots."}, {"name": "Retail Packs", "size": "50g · 100g · 250g", "price": "From ₦25,000", "desc": "Ready to sell pouches for your shelves."}], image: "assets/photos/banner-instant-matcha.webp", imageAlt: "Instant matcha sachets in a display box" },
+  admin: { eyebrow: "Staff access only", title: "Club, Staff Dashboard", body: "Orders, club members, inquiries and products, the daily flash for the CEO's WhatsApp report." },
+};
+
+const CITIES = [
+  { slotId: "ms-city-london", slotHint: "London skyline", region: "United Kingdom", name: "London", blurb: "The original. Where the standard was set.", orderable: false },
+  { slotId: "ms-city-atlanta", slotHint: "Atlanta skyline", region: "United States", name: "Atlanta", blurb: "Now pouring stateside.", orderable: false },
+  { slotId: "ms-city-wuse", slotHint: "Abuja City Gate", region: "Abuja · Wuse", name: "Bricks Point", blurb: "Order ahead and collect at the counter.", orderable: true, to: "menu-wuse" },
+  { slotId: "ms-city-maitama", slotHint: "Aerial view of Abuja", region: "Abuja · Maitama", name: "Soho Boulevard", blurb: "The flagship on Nile Street.", orderable: true, to: "menu-maitama" },
+];
+
+const HOME_CARDS = [
+  { slotId: "ms-home-towncrier", slotHint: "New pour, Banana Pistachio Matcha", title: "Matcha Street Towncrier.", body: "Every new drink, launch and announcement, cried here first. Four new pours right now.", cta: "Hear what's new", to: "towncrier" },
+  { slotId: "ms-home-order", slotHint: "Iced matcha on the counter", title: "Order ahead.", body: "Build your order online, check out on WhatsApp, and swing by Wuse or Maitama. Easy.", cta: "See the menu", to: "menu-wuse" },
+  { slotId: "ms-home-shop", slotHint: "Matcha Shot bottle and ceremonial tin", title: "Matcha, at home.", body: "Ceremonial tins, whisk kits, wellness shots, and now merch to match.", cta: "Shop powder", to: "powder" },
+  { slotId: "ms-home-wholesale", slotHint: "Wellness shots lined up for retail", title: "Stock Matcha Street.", body: "Our wellness shots and ceremonial matcha, in your fridge or on your shelf, retailers, gyms, hotels and cafés.", cta: "Partner with us", to: "wholesale" },
+];
+
+class Component extends DCLogic {
+  state = {
+    route: "home", cart: {}, cartOpen: false, toast: "", menuOpen: false, adminAuthed: false, adminUser: "", adminPass: "", adminErr: "",
+    clubPhone: "", clubName: "", clubNotFound: false, card: null,
+    collabType: COLLAB_TYPES[0], collabName: "", collabContact: "", collabMsg: "", collabErr: "", collabSent: false,
+  };
+
+  findCard() {
+    const p = this.state.clubPhone.trim();
+    if (p.length < 7) return this.toast("Enter a phone number to look up.");
+    this.setState({ clubNotFound: true });
+  }
+  joinClub() {
+    const n = this.state.clubName.trim();
+    if (n.length < 2) return this.toast("Add a name for the card.");
+    const id = "MS " + String(Math.floor(1000 + Math.random() * 8999));
+    this.setState({ card: { id, name: n, stamps: 0, earned: 0, redeemed: 0, total: 0, points: 0, wuse: 0, soho: 0, bonus: [] }, clubNotFound: false });
+    this.toast("Card opened, welcome to the Club, " + n + ".");
+  }
+  addStamp(loc, n) {
+    const before = this.state.card;
+    const c = { ...before, bonus: [...(before.bonus || [])] };
+    const count = n || 1;
+    let msg = count > 1 ? count + " stamps added." : "Stamp added. +10 points.";
+    for (let k = 0; k < count; k++) {
+      c.stamps += 1; c.total += 1; c.points += 10;
+      if (loc) c[loc] += 1;
+      if (c.stamps >= 10) { c.stamps = 0; c.earned += 1; c.points += 50; msg = "Card full! A free drink is waiting. +50 points."; }
+    }
+    const t0 = tierFor(before.total).name, t1 = tierFor(c.total).name;
+    if (t1 !== t0) msg = "Level up! You are now " + t1 + ".";
+    CHALLENGES.forEach(ch => { if (!c.bonus.includes(ch.id) && ch.value(c) >= ch.goal) { c.bonus.push(ch.id); c.points += ch.reward; msg = "Challenge complete: " + ch.name + ". +" + ch.reward + " points."; } });
+    const newBadges = BADGES.filter(bd => bd.test(c) && !bd.test(before));
+    if (newBadges.length) msg = "Badge unlocked: " + newBadges[newBadges.length - 1].name + ".";
+    this.setState({ card: c });
+    this.toast(msg);
+  }
+  redeemDrink() {
+    const c = { ...this.state.card };
+    if (!c.earned) return;
+    c.earned -= 1; c.redeemed += 1;
+    this.setState({ card: c });
+    this.toast("Enjoy your free drink!");
+  }
+  sendCollab() {
+    if (this.state.collabName.trim().length < 2 || this.state.collabContact.trim().length < 5) {
+      return this.setState({ collabErr: "Add your name and a way to reach you." });
+    }
+    this.setState({ collabSent: true, collabErr: "" });
+  }
+
+  resetAll() {
+    this.setState({
+      cart: {}, cartOpen: false, menuOpen: false,
+      clubPhone: "", clubName: "", clubNotFound: false, card: null,
+      collabType: COLLAB_TYPES[0], collabName: "", collabContact: "", collabMsg: "", collabErr: "", collabSent: false,
+    });
+    this.toast("All admin data reset.");
+  }
+  go(route) { this.setState({ route, cartOpen: false, menuOpen: false }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  toast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: "" }), 2400);
+  }
+  setQty(id, q) {
+    const cart = { ...this.state.cart };
+    if (q <= 0) delete cart[id]; else cart[id] = q;
+    this.setState({ cart });
+  }
+  checkout() {
+    const ids = Object.keys(this.state.cart);
+    if (!ids.length) return this.toast("Your cart is empty");
+    window.open("https://wa.me/" + WHATSAPP + "?text=Hello Matcha Street! I'd like to place an order.", "_blank");
+  }
+
+  renderVals() {
+    const route = this.state.route;
+    const cart = this.state.cart;
+    const ids = Object.keys(cart);
+    const stub = STUBS[route] || null;
+
+    const card = this.state.card;
+    const stampCount = card ? card.stamps : 0;
+
+    return {
+      onHome: route === "home",
+      onClub: route === "club",
+      onCollab: route === "collab",
+      onMenu: route === "menu-wuse" || route === "menu-maitama",
+      menuSections: route === "menu-wuse" ? MENU_WUSE : MENU,
+      menuNote: route === "menu-wuse" ? MENU_WUSE_NOTE : "The New Classics · Collection 01. Pizzas are also sold by the slice; slice prices are listed under each pizza. Orders: +234 915 258 7223.",
+      menuWrapStyle: "position: relative; margin: 0 auto; padding: 60px 24px 160px; max-width: " + ("1200px"),
+      menuGridStyle: "display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); column-gap: 64px; align-items: start",
+      menuSecStyle: "margin-top: 56px; break-inside: avoid",
+      menuTitleSize: "font-size: clamp(1.5rem, 3vw, 2rem)",
+      menuRowStyle: "display: flex; align-items: " + ("baseline") + "; justify-content: space-between; gap: 24px; padding: " + ("12px 0"),
+      menuNameSize: "font-size: 1rem",
+      menuDescSize: "font-size: 0.92rem",
+      menuPriceSize: "font-size: 1rem",
+      onStub: route !== "home" && route !== "club" && route !== "collab" && route !== "menu-wuse" && route !== "menu-maitama" && route !== "admin",
+      onAdmin: route === "admin",
+      adminAuthed: this.state.adminAuthed,
+      adminLocked: !this.state.adminAuthed,
+      adminUser: this.state.adminUser, adminPass: this.state.adminPass, adminErr: this.state.adminErr,
+      onAdminUser: e => this.setState({ adminUser: e.target.value }),
+      onAdminPass: e => this.setState({ adminPass: e.target.value }),
+      adminLogin: () => {
+        if (this.state.adminUser.trim().toLowerCase() === STAFF_LOGIN.user && this.state.adminPass === STAFF_LOGIN.pass) this.setState({ adminAuthed: true, adminErr: "", adminPass: "" });
+        else this.setState({ adminErr: "That username or password is not right.", adminPass: "" });
+      },
+      adminLogout: () => this.setState({ adminAuthed: false, adminUser: "", adminPass: "" }),
+      adminStats: [
+        { value: 0, label: "orders today" },
+        { value: card ? 1 : 0, label: "club members" },
+        { value: card ? card.total : 0, label: "stamps given" },
+        { value: card ? card.earned : 0, label: "free drinks owed" },
+        { value: this.state.collabSent ? 1 : 0, label: "new inquiries" },
+      ],
+      adminEmpty: (card || this.state.collabSent) ? "Session activity is counted above." : "No orders, members or inquiries yet.",
+      resetAll: () => this.resetAll(),
+      menuStyle: "background: none; border: none; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.86rem; font-weight: 300; padding: 4px 0; color: #F5F5F7; border-bottom: 1.5px solid " + ((route === "menu-wuse" || route === "menu-maitama") ? "#F5F5F7" : "transparent") + "; opacity: " + ((route === "menu-wuse" || route === "menu-maitama") ? "1" : "0.78"),
+      menuPanelStyle: "position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); background: #F5F5F7; border: 2px solid #0A0A0A; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -12px rgba(10,10,10,0.4); z-index: 60; display: " + (this.state.menuOpen ? "block" : "none"),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      goMaitama: () => this.go("menu-maitama"),
+      clubNoCard: !card, clubHasCard: !!card,
+      clubNotFound: this.state.clubNotFound,
+      clubPhone: this.state.clubPhone, clubName: this.state.clubName,
+      clubId: card ? card.id : "MS 0000",
+      clubMemberName: card ? card.name : "Member",
+      stamps: [1, 2, 3, 4, 5, 6, 7, 8, 9, "FREE"].map((s, i) => {
+        const filled = typeof s === "number" ? i < stampCount : stampCount >= 9;
+        return {
+          label: s === "FREE" ? "FREE" : String(s),
+          style: "aspect-ratio: 1; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: " + (s === "FREE" ? "0.56rem" : "0.85rem") + "; " + (filled ? "background: #0A0A0A; color: #F5F5F7; border: 2px solid #0A0A0A;" : "border: 2px dashed rgba(245,245,247,0.3); color: rgba(245,245,247,0.72);"),
+        };
+      }),
+clubStats: [
+        { value: card ? card.total : 0, label: "drinks stamped" },
+        { value: card ? card.earned : 0, label: "free drinks waiting" },
+        { value: card ? card.redeemed : 0, label: "free drinks enjoyed" },
+        { value: card ? (card.wuse ? 1 : 0) + (card.soho ? 1 : 0) : 0, label: "cafés visited" },
+      ],
+      clubPoints: card ? card.points : 0,
+      stampsToGo: stampCount >= 9 ? "One more and your next drink is free." : (9 - stampCount) + " more stamps to your free drink.",
+      canRedeem: !!(card && card.earned > 0),
+      redeemDrink: () => this.redeemDrink(),
+      stampWuse: () => this.addStamp("wuse"),
+      stampSoho: () => this.addStamp("soho"),
+      demoFive: () => this.addStamp(Math.random() < 0.5 ? "wuse" : "soho", 5),
+      tierName: tierFor(card ? card.total : 0).name,
+      tierNext: (() => { const tot = card ? card.total : 0; const nx = TIERS.find(t => t.min > tot); return nx ? (nx.min - tot) + " more drinks to reach " + nx.name + "." : "Top level reached. Legend."; })(),
+      tierBarStyle: (() => { const tot = card ? card.total : 0; const cur = tierFor(tot); const nx = TIERS.find(t => t.min > tot); const pct = nx ? Math.round(100 * (tot - cur.min) / (nx.min - cur.min)) : 100; return "height: 100%; background: #0A0A0A; border-radius: 99px; transition: width 0.4s; width: " + pct + "%"; })(),
+      tierLadder: TIERS.map(t => { const on = (card ? card.total : 0) >= t.min; return { name: t.name, style: "font-size: 0.82rem; padding: 6px 12px; border-radius: 99px; " + (on ? "background: #0A0A0A; color: #F5F5F7;" : "border: 1px solid rgba(10,10,10,0.25); color: rgba(10,10,10,0.6);") }; }),
+      badges: BADGES.map(bd => { const on = !!(card && bd.test(card)); return { name: bd.name, hint: on ? "Unlocked" : bd.hint, style: "border-radius: 18px; padding: 18px; text-align: center; " + (on ? "background: #0A0A0A; color: #F5F5F7;" : "background: rgba(10,10,10,0.04); color: rgba(10,10,10,0.55); border: 1px dashed rgba(10,10,10,0.25);"), iconStyle: "width: 44px; height: 44px; margin: 0 auto; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; " + (on ? "background: #0A0A0A; color: #F5F5F7;" : "background: rgba(10,10,10,0.08); color: rgba(10,10,10,0.4);") }; }),
+      badgeCount: (card ? BADGES.filter(bd => bd.test(card)).length : 0) + " of " + BADGES.length + " unlocked",
+      challenges: CHALLENGES.map(ch => { const v = card ? Math.min(ch.value(card), ch.goal) : 0; const done = !!(card && card.bonus && card.bonus.includes(ch.id)); return { name: ch.name + (done ? " ✓" : ""), progress: v + " / " + ch.goal, reward: ch.reward, barStyle: "height: 100%; border-radius: 99px; transition: width 0.4s; background: " + (done ? "#0A0A0A" : "#0A0A0A") + "; width: " + Math.round(100 * v / ch.goal) + "%" }; }),
+      onClubPhone: e => this.setState({ clubPhone: e.target.value }),
+      onClubName: e => this.setState({ clubName: e.target.value }),
+      findCard: () => this.findCard(),
+      joinClub: () => this.joinClub(),
+      addStamp: () => this.addStamp(),
+      resetCard: () => this.setState({ card: null, clubNotFound: false, clubPhone: "", clubName: "" }),
+      collabTypes: COLLAB_TYPES,
+      collabType: this.state.collabType, collabName: this.state.collabName,
+      collabContact: this.state.collabContact, collabMsg: this.state.collabMsg,
+      collabErr: this.state.collabErr,
+      collabSent: this.state.collabSent, collabOpen: !this.state.collabSent,
+      onCollabType: e => this.setState({ collabType: e.target.value }),
+      onCollabName: e => this.setState({ collabName: e.target.value }),
+      onCollabContact: e => this.setState({ collabContact: e.target.value }),
+      onCollabMsg: e => this.setState({ collabMsg: e.target.value }),
+      sendCollab: () => this.sendCollab(),
+      stubEyebrow: stub ? stub.eyebrow : "",
+      stubTitle: stub ? stub.title : "",
+      stubBody: stub ? stub.body : "",
+      hasStubImage: !!(stub && stub.image),
+      stubImage: stub && stub.image ? stub.image : "",
+      stubImageAlt: stub && stub.imageAlt ? stub.imageAlt : "",
+      hasStubProducts: !!(stub && stub.products),
+      stubProducts: stub && stub.products ? stub.products : [],
+      stubCta: stub && stub.cta ? stub.cta : "Order on WhatsApp",
+      navItems: NAV.map(n => ({
+        label: n.label,
+        style: "background: none; border: none; cursor: pointer; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.86rem; font-weight: 300; padding: 4px 0; color: #F5F5F7; border-bottom: 1.5px solid " + (route === n.id ? "#F5F5F7" : "transparent") + "; opacity: " + (route === n.id ? "1" : "0.78"),
+        go: () => this.go(n.id),
+      })),
+      goPowder: () => this.go("powder"),
+      goWholesale: () => this.go("wholesale"),
+      goEvents: () => this.go("events"),
+      goCollab: () => this.go("collab"),
+      demoStamps: [1, 2, 3, 4, 5, 6, 7, 8, 9, "FREE"].map((s, i) => ({
+        label: s === "FREE" ? "FREE" : String(s),
+        style: "aspect-ratio: 1; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-weight: 300; font-size: " + (s === "FREE" ? "0.56rem" : "0.85rem") + "; " + (s === "FREE" ? "background: #0A0A0A; color: #F5F5F7; border: 2px solid #0A0A0A;" : "border: 2px dashed rgba(245,245,247,0.3); color: rgba(245,245,247,0.72);"),
+      })),
+      clubChip: "My card",
+      cartCount: ids.reduce((s, i) => s + cart[i], 0),
+      cartEmpty: ids.length === 0,
+      cartLines: [],
+      cartTotal: ngn(0),
+      overlayStyle: "position: fixed; inset: 0; background: rgba(10,10,10,0.5); transition: opacity 0.25s; z-index: 90; " + (this.state.cartOpen ? "opacity: 1; pointer-events: auto;" : "opacity: 0; pointer-events: none;"),
+      drawerStyle: "position: fixed; top: 0; right: 0; height: 100dvh; width: min(420px, 100vw); background: #F5F5F7; z-index: 100; transition: transform 0.3s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; border-left: 2px solid #0A0A0A; transform: " + (this.state.cartOpen ? "none" : "translateX(105%)"),
+      toastStyle: "position: fixed; bottom: 26px; left: 50%; background: #0A0A0A; color: #F5F5F7; font-family: 'PP Neue Montreal', 'Inter Tight', system-ui, sans-serif; font-size: 0.76rem; padding: 12px 24px; border-radius: 99px; z-index: 120; transition: transform 0.3s cubic-bezier(.2,1.2,.4,1); transform: translate(-50%, " + (this.state.toast ? "0" : "120px") + ")",
+      toast: this.state.toast,
+      goHome: () => this.go("home"),
+      goClub: () => this.go("club"),
+      goWuse: () => this.go("menu-wuse"),
+      goAdmin: () => this.go("admin"),
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      checkout: () => this.checkout(),
+    };
+  }
+}
+</script>
+</body>
+</html>
